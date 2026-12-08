@@ -16,10 +16,19 @@ class SuperadminMasterController extends Controller
     private const ADMIN_ROLES = ['superadmin', 'admin_fakultas', 'admin_keuangan'];
 
     // 1. FAKULTAS
-    public function indexFakultas()
+    public function indexFakultas(Request $request)
     {
-        $fakultas = Fakultas::withCount('prodis')->latest()->get();
-        return view('superadmin.fakultas', compact('fakultas'));
+        $q = trim((string) $request->query('q'));
+
+        $fakultas = Fakultas::withCount('prodis')
+            ->when($q !== '', fn ($query) => $query->where(fn ($w) => $w
+                ->whereLike('kode_fakultas', "%{$q}%")
+                ->orWhereLike('nama_fakultas', "%{$q}%")
+                ->orWhereLike('dekan', "%{$q}%")))
+            ->latest()->orderByDesc('id')
+            ->paginate(10)->withQueryString();
+
+        return view('superadmin.fakultas', compact('fakultas', 'q'));
     }
 
     public function storeFakultas(Request $request)
@@ -46,11 +55,20 @@ class SuperadminMasterController extends Controller
     }
 
     // 2. PROGRAM STUDI
-    public function indexProdi()
+    public function indexProdi(Request $request)
     {
+        $q = trim((string) $request->query('q'));
         $fakultas = Fakultas::orderBy('nama_fakultas')->get();
-        $prodis = Prodi::with('fakultas')->latest()->get();
-        return view('superadmin.prodi', compact('prodis', 'fakultas'));
+
+        $prodis = Prodi::with('fakultas')
+            ->when($q !== '', fn ($query) => $query->where(fn ($w) => $w
+                ->whereLike('kode_prodi', "%{$q}%")
+                ->orWhereLike('nama_prodi', "%{$q}%")
+                ->orWhereHas('fakultas', fn ($f) => $f->whereLike('nama_fakultas', "%{$q}%"))))
+            ->latest()->orderByDesc('id')
+            ->paginate(10)->withQueryString();
+
+        return view('superadmin.prodi', compact('prodis', 'fakultas', 'q'));
     }
 
     public function storeProdi(Request $request)
@@ -78,11 +96,21 @@ class SuperadminMasterController extends Controller
     }
 
     // 3. USER MANAGEMENT (ADMIN FAKULTAS & KEUANGAN)
-    public function indexUsers()
+    public function indexUsers(Request $request)
     {
+        $q = trim((string) $request->query('q'));
         $fakultas = Fakultas::orderBy('nama_fakultas')->get();
-        $users = User::with('fakultas')->whereIn('role', self::ADMIN_ROLES)->latest()->get();
-        return view('superadmin.users', compact('users', 'fakultas'));
+
+        $users = User::with('fakultas')
+            ->whereIn('role', self::ADMIN_ROLES)
+            ->when($q !== '', fn ($query) => $query->where(fn ($w) => $w
+                ->whereLike('name', "%{$q}%")
+                ->orWhereLike('email', "%{$q}%")
+                ->orWhereLike('nim_nip', "%{$q}%")))
+            ->latest()->orderByDesc('id')
+            ->paginate(10)->withQueryString();
+
+        return view('superadmin.users', compact('users', 'fakultas', 'q'));
     }
 
     public function storeUser(Request $request)
@@ -160,6 +188,8 @@ class SuperadminMasterController extends Controller
             'nim_nip' => ['required', 'string', 'max:30', Rule::unique('users', 'nim_nip')->ignore($user?->id)],
             'role' => ['required', Rule::in(self::ADMIN_ROLES)],
             'fakultas_id' => ['nullable', 'required_if:role,admin_fakultas', 'exists:fakultas,id'],
+        ], [
+            'fakultas_id.required_if' => 'Pilih unit fakultas untuk Admin Fakultas.',
         ]);
 
         // Hanya Admin Fakultas yang terikat ke fakultas.
