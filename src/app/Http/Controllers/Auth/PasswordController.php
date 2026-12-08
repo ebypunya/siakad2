@@ -17,13 +17,19 @@ class PasswordController extends Controller
     {
         $validated = $request->validateWithBag('updatePassword', [
             'current_password' => ['required', 'current_password'],
-            'password' => ['required', Password::defaults(), 'confirmed'],
+            'password' => ['required', Password::defaults(), 'confirmed', 'different:current_password'],
         ]);
 
-        $request->user()->update([
+        $user = $request->user();
+        $wasForced = $user->must_change_password;
+
+        $user->forceFill([
             'password' => Hash::make($validated['password']),
-        ]);
+            'must_change_password' => false,
+        ])->save();
 
-        return back()->with('status', 'password-updated');
+        return $wasForced
+            ? redirect()->route('dashboard')
+            : back()->with('status', 'password-updated');
     }
 }

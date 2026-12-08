@@ -7,6 +7,7 @@ use App\Models\Prodi;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class SuperadminMasterController extends Controller
 {
@@ -81,16 +82,19 @@ class SuperadminMasterController extends Controller
             'fakultas_id' => 'nullable|exists:fakultas,id',
         ]);
 
+        $temporaryPassword = Str::password(12, symbols: false);
+
         User::create([
             'name' => $request->name,
             'email' => $request->email,
             'nim_nip' => $request->nim_nip,
             'role' => $request->role,
             'fakultas_id' => $request->role === 'admin_fakultas' ? $request->fakultas_id : null,
-            'password' => Hash::make('password123'),
+            'password' => Hash::make($temporaryPassword),
+            'must_change_password' => true,
         ]);
 
-        return back()->with('success', 'Akun pengelola berhasil dibuat (Password default: password123).');
+        return back()->with('success', "Akun pengelola berhasil dibuat. Password sementara (catat sekarang, hanya tampil sekali): {$temporaryPassword}");
     }
 
     public function destroyUser(User $user)

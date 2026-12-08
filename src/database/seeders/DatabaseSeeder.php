@@ -6,11 +6,30 @@ use App\Models\Fakultas;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Production: hanya satu superadmin dengan password acak, tanpa akun demo.
+        if (app()->isProduction()) {
+            $password = Str::password(16, symbols: false);
+
+            User::create([
+                'name' => 'Superadmin BAAK Pusat',
+                'email' => 'superadmin@siakad.ac.id',
+                'nim_nip' => 'SUP001',
+                'role' => 'superadmin',
+                'password' => Hash::make($password),
+                'must_change_password' => true,
+            ]);
+
+            $this->command?->warn("Password sementara superadmin: {$password}");
+
+            return;
+        }
+
         $fti = Fakultas::create([
             'kode_fakultas' => 'FTI',
             'nama_fakultas' => 'Fakultas Teknologi Informasi',
