@@ -16,8 +16,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
-    // Master Data Superadmin
+// Master Data: khusus Superadmin
+Route::middleware(['auth', 'role:superadmin'])->group(function () {
     Route::get('/master/fakultas', [SuperadminMasterController::class, 'indexFakultas'])->name('master.fakultas');
     Route::post('/master/fakultas', [SuperadminMasterController::class, 'storeFakultas'])->name('master.fakultas.store');
     Route::delete('/master/fakultas/{fakultas}', [SuperadminMasterController::class, 'destroyFakultas'])->name('master.fakultas.destroy');
