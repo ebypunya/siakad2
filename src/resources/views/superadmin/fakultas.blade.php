@@ -30,6 +30,7 @@
                         <td style="padding:11px;">{{ $f->dekan ?? '-' }}</td>
                         <td style="padding:11px;"><span class="stat-badge bg-blue">{{ $f->prodis_count }} Prodi</span></td>
                         <td style="padding:11px;">
+                            <a href="{{ route('master.fakultas.edit', $f->id) }}" style="color:#1d4ed8;font-weight:600;">Edit</a>
                             <form method="POST" action="{{ route('master.fakultas.destroy', $f->id) }}" onsubmit="return confirm('Hapus fakultas ini?')">
                                 @csrf @method('DELETE')
                                 <button type="submit" style="background:#fee2e2;color:#dc2626;border:none;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;">Hapus</button>

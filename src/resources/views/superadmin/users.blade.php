@@ -43,6 +43,7 @@
                         <td style="padding:11px;"><span class="stat-badge bg-blue">{{ strtoupper($u->role) }}</span></td>
                         <td style="padding:11px;">{{ $u->fakultas->nama_fakultas ?? 'Pusat / Universitas' }}</td>
                         <td style="padding:11px;">
+                            <a href="{{ route('master.users.edit', $u->id) }}" style="color:#1d4ed8;font-weight:600;">Edit</a>
                             @if($u->id !== auth()->id())
                                 <form method="POST" action="{{ route('master.users.destroy', $u->id) }}" onsubmit="return confirm('Hapus akun ini?')">
                                     @csrf @method('DELETE')

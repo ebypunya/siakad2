@@ -45,6 +45,7 @@
                         <td style="padding:11px;">{{ $p->fakultas->nama_fakultas }}</td>
                         <td style="padding:11px;"><span class="stat-badge bg-green">{{ $p->akreditasi }}</span></td>
                         <td style="padding:11px;">
+                            <a href="{{ route('master.prodi.edit', $p->id) }}" style="color:#1d4ed8;font-weight:600;">Edit</a>
                             <form method="POST" action="{{ route('master.prodi.destroy', $p->id) }}" onsubmit="return confirm('Hapus prodi ini?')">
                                 @csrf @method('DELETE')
                                 <button type="submit" style="background:#fee2e2;color:#dc2626;border:none;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;">Hapus</button>
