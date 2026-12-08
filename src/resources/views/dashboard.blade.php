@@ -112,9 +112,9 @@
             <a href="{{ route('master.fakultas') }}" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Fakultas</span><span class="quick-arrow">→</span></a>
             <a href="{{ route('master.prodi') }}" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Prodi</span><span class="quick-arrow">→</span></a>
             <a href="{{ route('academic.periods') }}" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Semester & Periode KRS</span><span class="quick-arrow">→</span></a>
-            <button type="button" onclick="showToast('Modul Kelola Mahasiswa belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Mahasiswa</span><span class="quick-arrow">→</span></button>
+            <a href="{{ route('academic.courses') }}" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Mata Kuliah</span><span class="quick-arrow">→</span></a>
         @elseif($role === 'admin_fakultas')
-            <button type="button" onclick="showToast('Modul Mata Kuliah belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Tambah Mata Kuliah</span><span class="quick-arrow">→</span></button>
+            <a href="{{ route('academic.courses') }}" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Tambah Mata Kuliah</span><span class="quick-arrow">→</span></a>
             <button type="button" onclick="showToast('Modul Jadwal Kelas belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Buat Jadwal Kelas</span><span class="quick-arrow">→</span></button>
             <button type="button" onclick="showToast('Modul Mahasiswa Fakultas belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Mahasiswa</span><span class="quick-arrow">→</span></button>
             <button type="button" onclick="showToast('Modul Dosen Fakultas belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Dosen</span><span class="quick-arrow">→</span></button>

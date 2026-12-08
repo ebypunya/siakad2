@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SuperadminMasterController;
 use App\Http\Controllers\AcademicPeriodController;
 use App\Http\Controllers\GradeController;
+use App\Http\Controllers\CourseController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -52,6 +53,14 @@ Route::middleware(['auth', 'role:superadmin'])->group(function () {
     Route::get('/master/users/{user}/edit', [SuperadminMasterController::class, 'editUser'])->name('master.users.edit');
     Route::put('/master/users/{user}', [SuperadminMasterController::class, 'updateUser'])->name('master.users.update');
     Route::delete('/master/users/{user}', [SuperadminMasterController::class, 'destroyUser'])->name('master.users.destroy');
+});
+
+Route::middleware(['auth', 'role:superadmin,admin_fakultas'])->group(function () {
+    Route::get('/academic/courses', [CourseController::class, 'index'])->name('academic.courses');
+    Route::post('/academic/courses', [CourseController::class, 'store'])->name('academic.courses.store');
+    Route::get('/academic/courses/{course}/edit', [CourseController::class, 'edit'])->name('academic.courses.edit');
+    Route::put('/academic/courses/{course}', [CourseController::class, 'update'])->name('academic.courses.update');
+    Route::delete('/academic/courses/{course}', [CourseController::class, 'destroy'])->name('academic.courses.destroy');
 });
 
 require __DIR__.'/auth.php';

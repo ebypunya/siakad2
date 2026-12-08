@@ -41,14 +41,14 @@
                 <a href="{{ route('master.prodi') }}" class="menu-item {{ request()->routeIs('master.prodi') ? 'active' : '' }}">Program Studi</a>
                 <a href="{{ route('academic.periods') }}" class="menu-item {{ request()->routeIs('academic.periods') ? 'active' : '' }}">Tahun & Periode Akademik</a>
                 <a href="{{ route('master.users') }}" class="menu-item {{ request()->routeIs('master.users') ? 'active' : '' }}">User Management</a>
-                <a href="#" class="menu-item">Mata Kuliah</a>
+                <a href="{{ route('academic.courses') }}" class="menu-item {{ request()->routeIs('academic.courses') ? 'active' : '' }}">Mata Kuliah</a>
                 <div class="menu-label">Manajemen</div>
                 <a href="#" class="menu-item">Data Mahasiswa</a>
                 <a href="#" class="menu-item">Data Dosen</a>
             @elseif($role === 'admin_fakultas')
                 <div class="menu-label">Master Fakultas</div>
                 <a href="#" class="menu-item">Program Studi</a>
-                <a href="#" class="menu-item">Mata Kuliah</a>
+                <a href="{{ route('academic.courses') }}" class="menu-item {{ request()->routeIs('academic.courses') ? 'active' : '' }}">Mata Kuliah</a>
                 <a href="#" class="menu-item">Kelas & Jadwal</a>
                 <div class="menu-label">SDM Fakultas</div>
                 <a href="#" class="menu-item">Data Mahasiswa</a>
