@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SuperadminMasterController;
+use App\Http\Controllers\AcademicPeriodController;
+use App\Http\Controllers\GradeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -17,8 +19,22 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
 });
 
+Route::middleware(['auth', 'role:superadmin,dosen'])->group(function () {
+    Route::get('/academic/grades', [GradeController::class, 'index'])->name('academic.grades');
+    Route::post('/academic/grades', [GradeController::class, 'store'])->name('academic.grades.store');
+});
+
+Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
+    Route::get('/academic/khs', [GradeController::class, 'khs'])->name('academic.khs');
+});
+
 // Master Data: khusus Superadmin
 Route::middleware(['auth', 'role:superadmin'])->group(function () {
+    Route::get('/academic/periods', [AcademicPeriodController::class, 'index'])->name('academic.periods');
+    Route::post('/academic/periods', [AcademicPeriodController::class, 'store'])->name('academic.periods.store');
+    Route::patch('/academic/periods/{period}/activate', [AcademicPeriodController::class, 'activate'])->name('academic.periods.activate');
+    Route::delete('/academic/periods/{period}', [AcademicPeriodController::class, 'destroy'])->name('academic.periods.destroy');
+
     Route::get('/master/fakultas', [SuperadminMasterController::class, 'indexFakultas'])->name('master.fakultas');
     Route::post('/master/fakultas', [SuperadminMasterController::class, 'storeFakultas'])->name('master.fakultas.store');
     Route::get('/master/fakultas/{fakultas}/edit', [SuperadminMasterController::class, 'editFakultas'])->name('master.fakultas.edit');

@@ -50,4 +50,15 @@ class RoleAccessTest extends TestCase
     {
         $this->get('/master/users')->assertRedirect(route('login'));
     }
+
+    public function test_superadmin_quick_buttons_link_to_available_master_pages(): void
+    {
+        $user = User::factory()->create(['role' => 'superadmin']);
+
+        $response = $this->actingAs($user)->get('/dashboard');
+
+        $response->assertOk();
+        $response->assertSee('href="'.route('master.fakultas').'"', false);
+        $response->assertSee('href="'.route('master.prodi').'"', false);
+    }
 }

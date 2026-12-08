@@ -13,7 +13,19 @@
             <h1>Selamat Datang, {{ $user->name }}!</h1>
             <p>ID Akademik: {{ $user->nim_nip ?? '-' }} • Portal Sistem Informasi Akademik Terpadu</p>
         </div>
-        <div class="hero-status">🟢 Periode KRS Aktif • Ganjil 2026/2027</div>
+        @php
+            $dashboardPeriod = \App\Models\AcademicPeriod::where('is_active', true)->first();
+            $krsAktif = $dashboardPeriod
+                && now()->betweenIncluded($dashboardPeriod->krs_start_date, $dashboardPeriod->krs_end_date);
+        @endphp
+        <div class="hero-status">
+            @if($dashboardPeriod)
+                {{ $krsAktif ? '🟢 Periode KRS Aktif' : '🟡 Periode Akademik Aktif' }}
+                • {{ $dashboardPeriod->semester }} {{ $dashboardPeriod->name }}
+            @else
+                🔴 Belum Ada Semester Aktif
+            @endif
+        </div>
     </div>
 
     @if($role === 'superadmin' || $role === 'admin_fakultas')
@@ -97,30 +109,30 @@
 
         <div class="quick-grid">
         @if($role === 'superadmin')
-            <button type="button" onclick="showToast('Membuka modul Kelola Fakultas...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Fakultas</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka modul Kelola Prodi...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Prodi</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka modul Kelola Mahasiswa...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Mahasiswa</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka modul Kelola Dosen...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Dosen</span><span class="quick-arrow">→</span></button>
+            <a href="{{ route('master.fakultas') }}" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Fakultas</span><span class="quick-arrow">→</span></a>
+            <a href="{{ route('master.prodi') }}" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Prodi</span><span class="quick-arrow">→</span></a>
+            <a href="{{ route('academic.periods') }}" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Semester & Periode KRS</span><span class="quick-arrow">→</span></a>
+            <button type="button" onclick="showToast('Modul Kelola Mahasiswa belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Mahasiswa</span><span class="quick-arrow">→</span></button>
         @elseif($role === 'admin_fakultas')
-            <button type="button" onclick="showToast('Membuka modul Mata Kuliah...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Tambah Mata Kuliah</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka modul Jadwal Kelas...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Buat Jadwal Kelas</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka modul Mahasiswa Fakultas...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Mahasiswa</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka modul Dosen Fakultas...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Dosen</span><span class="quick-arrow">→</span></button>
+            <button type="button" onclick="showToast('Modul Mata Kuliah belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Tambah Mata Kuliah</span><span class="quick-arrow">→</span></button>
+            <button type="button" onclick="showToast('Modul Jadwal Kelas belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Buat Jadwal Kelas</span><span class="quick-arrow">→</span></button>
+            <button type="button" onclick="showToast('Modul Mahasiswa Fakultas belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Mahasiswa</span><span class="quick-arrow">→</span></button>
+            <button type="button" onclick="showToast('Modul Dosen Fakultas belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Kelola Dosen</span><span class="quick-arrow">→</span></button>
         @elseif($role === 'admin_keuangan')
-            <button type="button" onclick="showToast('Membuka modul Tarif UKT...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Atur Tarif UKT</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka modul Tagihan Semester...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Terbitkan Tagihan</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka modul Validasi Pembayaran...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">✓</span> Validasi Pembayaran</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka modul Dispensasi KRS...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">🔓</span> Dispensasi KRS</span><span class="quick-arrow">→</span></button>
+            <button type="button" onclick="showToast('Modul Tarif UKT belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Atur Tarif UKT</span><span class="quick-arrow">→</span></button>
+            <button type="button" onclick="showToast('Modul Tagihan Semester belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Terbitkan Tagihan</span><span class="quick-arrow">→</span></button>
+            <button type="button" onclick="showToast('Modul Validasi Pembayaran belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">✓</span> Validasi Pembayaran</span><span class="quick-arrow">→</span></button>
+            <button type="button" onclick="showToast('Modul Dispensasi KRS belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">🔓</span> Dispensasi KRS</span><span class="quick-arrow">→</span></button>
         @elseif($role === 'dosen')
-            <button type="button" onclick="showToast('Membuka modul ACC KRS Perwalian...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">✓</span> ACC KRS Perwalian</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka modul Presensi Kelas...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Input Presensi Kelas</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka modul Input Nilai Akhir...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Input Nilai Akhir</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka Jadwal Mengajar...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">📋</span> Jadwal Mengajar</span><span class="quick-arrow">→</span></button>
+            <button type="button" onclick="showToast('Modul ACC KRS Perwalian belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">✓</span> ACC KRS Perwalian</span><span class="quick-arrow">→</span></button>
+            <button type="button" onclick="showToast('Modul Presensi Kelas belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Input Presensi Kelas</span><span class="quick-arrow">→</span></button>
+            <a href="{{ route('academic.grades') }}" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Input Nilai Akhir</span><span class="quick-arrow">→</span></a>
+            <button type="button" onclick="showToast('Modul Jadwal Mengajar belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">📋</span> Jadwal Mengajar</span><span class="quick-arrow">→</span></button>
         @else
-            <button type="button" onclick="showToast('Membuka halaman Pengisian KRS...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Isi KRS Online</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka rincian Tagihan UKT...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">💳</span> Cek Tagihan UKT</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka Kartu Hasil Studi...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">📄</span> Lihat KHS Semester</span><span class="quick-arrow">→</span></button>
-            <button type="button" onclick="showToast('Membuka Jadwal Kuliah...')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">🗓️</span> Jadwal Kuliah</span><span class="quick-arrow">→</span></button>
+            <button type="button" onclick="showToast('Modul Pengisian KRS belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">+</span> Isi KRS Online</span><span class="quick-arrow">→</span></button>
+            <button type="button" onclick="showToast('Modul Tagihan UKT belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">💳</span> Cek Tagihan UKT</span><span class="quick-arrow">→</span></button>
+            <a href="{{ route('academic.khs') }}" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">📄</span> Lihat KHS Semester</span><span class="quick-arrow">→</span></a>
+            <button type="button" onclick="showToast('Modul Jadwal Kuliah belum tersedia')" class="quick-btn"><span class="quick-btn-left"><span class="quick-plus">🗓️</span> Jadwal Kuliah</span><span class="quick-arrow">→</span></button>
         @endif
     </div>
 @endsection

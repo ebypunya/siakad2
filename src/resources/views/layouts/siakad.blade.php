@@ -18,6 +18,7 @@
             'mahasiswa' => 'Mahasiswa',
         ];
         $roleLabel = $roleLabels[$role] ?? ucfirst($role);
+        $activePeriod = \App\Models\AcademicPeriod::where('is_active', true)->first();
     @endphp
 
     <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
@@ -38,7 +39,7 @@
                 <div class="menu-label">Master Data</div>
                 <a href="{{ route('master.fakultas') }}" class="menu-item {{ request()->routeIs('master.fakultas') ? 'active' : '' }}">Fakultas</a>
                 <a href="{{ route('master.prodi') }}" class="menu-item {{ request()->routeIs('master.prodi') ? 'active' : '' }}">Program Studi</a>
-                <a href="#" class="menu-item">Tahun Akademik</a>
+                <a href="{{ route('academic.periods') }}" class="menu-item {{ request()->routeIs('academic.periods') ? 'active' : '' }}">Tahun & Periode Akademik</a>
                 <a href="{{ route('master.users') }}" class="menu-item {{ request()->routeIs('master.users') ? 'active' : '' }}">User Management</a>
                 <a href="#" class="menu-item">Mata Kuliah</a>
                 <div class="menu-label">Manajemen</div>
@@ -62,14 +63,14 @@
                 <div class="menu-label">Perkuliahan</div>
                 <a href="#" class="menu-item">Jadwal Mengajar</a>
                 <a href="#" class="menu-item">Presensi Kelas</a>
-                <a href="#" class="menu-item">Input Nilai (KHS)</a>
+                <a href="{{ route('academic.grades') }}" class="menu-item {{ request()->routeIs('academic.grades') ? 'active' : '' }}">Input Nilai (KHS)</a>
                 <a href="#" class="menu-item">Perwalian KRS</a>
             @else
                 <div class="menu-label">Akademik</div>
                 <a href="#" class="menu-item">Tagihan & Pembayaran</a>
                 <a href="#" class="menu-item">KRS Online</a>
                 <a href="#" class="menu-item">Jadwal Kuliah</a>
-                <a href="#" class="menu-item">Kartu Hasil Studi (KHS)</a>
+                <a href="{{ route('academic.khs') }}" class="menu-item {{ request()->routeIs('academic.khs') ? 'active' : '' }}">Kartu Hasil Studi (KHS)</a>
             @endif
 
             <div class="menu-label">Pengaturan</div>
